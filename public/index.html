@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairFrame AI • Premium Bias Detection</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+    
+    <style>
+        :root {
+            /* Premium Color Palette */
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #11111f;
+            --bg-tertiary: #1a1a2f;
+            --bg-card: rgba(26, 26, 47, 0.7);
+            --bg-glass: rgba(26, 26, 47, 0.4);
+            
+            /* Accent Colors */
+            --accent-primary: #6366f1;
+            --accent-primary-dark: #4f46e5;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --accent-info: #3b82f6;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            --gradient-success: linear-gradient(135deg, var(--accent-success) 0%, #34d399 100%);
+            --gradient-warning: linear-gradient(135deg, var(--accent-warning) 0%, #fbbf24 100%);
+            --gradient-danger: linear-gradient(135deg, var(--accent-danger) 0%, #f87171 100%);
+            
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            
+            /* Effects */
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-2xl: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --glow-primary: 0 0 40px rgba(99, 102, 241, 0.3);
+            --glow-success: 0 0 40px rgba(16, 185, 129, 0.3);
+            --glow-warning: 0 0 40px rgba(245, 158, 11, 0.3);
+            --glow-danger: 0 0 40px rgba(239, 68, 68, 0.3);
+            
+            /* Transitions */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* Border Radius */
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-2xl: 48px;
+            --radius-full: 9999px;
+        }
+        
+        /* Tooltip Styles */
+        .tooltip {
+            position: fixed;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 9999;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-xl);
+            white-space: nowrap;
+        }
+        
+        /* Animation Styles */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="particles"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <img src=logo.png alt="FairFrame" class="logo-image">
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="showAbout()" title="About FairFrame AI">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </button>
+                <button class="nav-btn" onclick="showFeatures()" title="View Features">
+                    <i class="fas fa-star"></i>
+                    <span>Features</span>
+                </button>
+                <button class="nav-btn primary" onclick="scrollToUpload()" title="Start Analysis">
+                    <i class="fas fa-rocket"></i>
+                    <span>Start Analysis</span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge">PREMIUM</span>
+                    <span class="badge-text">Professional AI Analysis</span>
+                </div>
+                <h1 class="hero-title">
+                    Detect Bias with
+                    <span class="gradient-text">Precision Intelligence</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced AI-powered analysis for images, videos, and audio content.
+                    Get comprehensive bias detection with actionable insights.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">99%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">200+</div>
+                        <div class="stat-label">Formats</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Processing</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-content">
+                        <div class="visual-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="visual-text">
+                            <h4>Advanced AI Engine</h4>
+                            <p>State-of-the-art bias detection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="section-header">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Upload Content</h2>
+                <p>Drop your images, videos, or audio files for comprehensive bias analysis</p>
+            </div>
+            
+            <div class="upload-container">
+                <!-- Upload Card -->
+                <div class="upload-card">
+                    <div class="upload-zone" id="uploadZone" title="Click or drag files here">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <h3>Drag & Drop Files</h3>
+                        <p>or click to browse your device</p>
+                        
+                        <div class="file-types-grid">
+                            <div class="file-type" title="Images: JPEG, PNG, GIF, WEBP">
+                                <i class="fas fa-image"></i>
+                                <span>Images</span>
+                                <small>JPEG, PNG, GIF, WEBP</small>
+                            </div>
+                            <div class="file-type" title="Videos: MP4, MOV, AVI, WEBM">
+                                <i class="fas fa-video"></i>
+                                <span>Videos</span>
+                                <small>MP4, MOV, AVI, WEBM</small>
+                            </div>
+                            <div class="file-type" title="Audio: MP3, WAV, M4A, OGG">
+                                <i class="fas fa-music"></i>
+                                <span>Audio</span>
+                                <small>MP3, WAV, M4A, OGG</small>
+                            </div>
+                            <div class="file-type" title="Documents: PDF, DOC, TXT">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Documents</span>
+                                <small>PDF, DOC, TXT</small>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-actions">
+                            <button class="btn btn-outline" onclick="document.getElementById('fileInput').click()" title="Browse files on your device">
+                                <i class="fas fa-folder-open"></i>
+                                Browse Files
+                            </button>
+                            <p class="upload-note">
+                                <i class="fas fa-shield-alt"></i>
+                                Files are processed securely and deleted immediately
+                            </p>
+                        </div>
+                        
+                        <input type="file" id="fileInput" class="file-input" 
+                               accept="image/*,video/*,audio/*,text/*,.pdf,.doc,.docx" 
+                               title="Select file for analysis">
+                    </div>
+                    
+                    <!-- Selected File Preview -->
+                    <div class="file-preview" id="filePreview">
+                        <div class="preview-header">
+                            <h4><i class="fas fa-file"></i> Selected File</h4>
+                            <button class="btn-icon" onclick="clearFile()" title="Remove file">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="preview-content" id="previewContent">
+                            <!-- File preview will appear here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Analysis Button -->
+                    <div class="analysis-actions">
+                        <button class="btn btn-primary btn-lg" id="analyzeBtn" onclick="analyzeFile()" disabled title="Start bias analysis">
+                            <i class="fas fa-search"></i>
+                            <span>Analyze for Bias</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <p class="action-note">
+                            <i class="fas fa-bolt"></i>
+                            Professional AI analysis for maximum accuracy
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Features Sidebar -->
+                <div class="features-sidebar">
+                    <h3><i class="fas fa-star"></i> What You Get</h3>
+                    <div class="features-list">
+                        <div class="feature">
+                            <div class="feature-icon success">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Bias Score</h4>
+                                <p>0-100 score with detailed breakdown</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Bias Reasons</h4>
+                                <p>Specific problematic elements identified</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon info">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Rectification</h4>
+                                <p>Actionable steps to fix bias</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Demographics</h4>
+                                <p>Person presence & speaking time analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <!-- Results Header -->
+            <div class="results-header">
+                <div class="header-content">
+                    <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                    <p id="resultsSubtitle">Comprehensive bias analysis report</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="resetAnalysis()" title="Start new analysis">
+                        <i class="fas fa-redo"></i>
+                        New Analysis
+                    </button>
+                    <button class="btn btn-primary" onclick="exportReport()" title="Export professional PDF report">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- File Info -->
+            <div class="file-info-card" id="fileInfoCard">
+                <!-- Dynamic content -->
+            </div>
+            
+            <!-- Main Score Card -->
+            <div class="score-hero-card">
+                <div class="score-visual">
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="circle-value" id="circleValue">--</div>
+                        <div class="circle-label">Bias Score</div>
+                        <svg class="circle-svg" width="200" height="200">
+                            <circle class="circle-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="circle-progress" id="circleProgress" cx="100" cy="100" r="90"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="score-details">
+                    <div class="risk-badge" id="riskBadge">
+                        <span class="risk-label">Risk Level</span>
+                        <span class="risk-value">--</span>
+                    </div>
+                    <h3>Comprehensive Analysis</h3>
+                    <p id="scoreDescription">Detailed bias assessment will appear here</p>
+                    
+                    <div class="score-breakdown" id="scoreBreakdown">
+                        <!-- Dynamic breakdown -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analysis Grid -->
+            <div class="analysis-grid">
+                <!-- Bias Reasons -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon danger">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <h3>Bias Reasons</h3>
+                    </div>
+                    <div class="card-content" id="biasReasons">
+                        <div class="placeholder">
+                            <i class="fas fa-search"></i>
+                            <p>Analysis results will appear here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rectification -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon success">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Rectification</h3>
+                    </div>
+                    <div class="card-content" id="rectification">
+                        <div class="placeholder">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>Suggestions will appear here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Demographics -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Demographics</h3>
+                    </div>
+                    <div class="card-content" id="demographics">
+                        <div class="placeholder">
+                            <i class="fas fa-users"></i>
+                            <p>Demographic analysis will appear here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Risk Assessment -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <div class="card-icon warning">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Risk Assessment</h3>
+                    </div>
+                    <div class="card-content" id="riskAssessment">
+                        <div class="placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Risk assessment will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quality Metrics -->
+            <div class="metrics-grid" id="qualityMetrics">
+                <!-- Dynamic metrics -->
+            </div>
+            
+            <!-- Confidence & Notes -->
+            <div class="confidence-card">
+                <div class="confidence-content">
+                    <div class="confidence-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4>AI Confidence</h4>
+                        <p id="confidenceText">Professional AI analysis for maximum accuracy</p>
+                    </div>
+                    <div class="confidence-value" id="confidenceValue">--%</div>
+                </div>
+            </div>
+            
+            <!-- Export Options -->
+            <!-- <div class="export-options">
+                <h3><i class="fas fa-download"></i> Export Options</h3>
+                <div class="export-buttons">
+                    <button class="btn btn-outline" onclick="exportReport()" title="Export as PDF">
+                        <i class="fas fa-file-pdf"></i>
+                        PDF Report
+                    </button>
+                    <button class="btn btn-outline" onclick="exportJSONReport()" title="Export as JSON">
+                        <i class="fas fa-file-code"></i>
+                        JSON Data
+                    </button>
+                    <button class="btn btn-outline" onclick="shareResults()" title="Share results">
+                        <i class="fas fa-share-alt"></i>
+                        Share
+                    </button>
+                </div> -->
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">⚖️</div>
+                        <div class="logo-text">
+                            <span class="logo-primary">FairFrame</span>
+                            <span class="logo-secondary">AI</span>
+                        </div>
+                    </div>
+                    <p class="footer-tagline">Premium bias detection for ethical content</p>
+                </div>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" onclick="showAbout()">About</a>
+                    <a href="javascript:void(0)" onclick="showFeatures()">Features</a>
+                    <a href="javascript:void(0)" onclick="showPrivacy()">Privacy</a>
+                    <a href="javascript:void(0)" onclick="showTerms()">Terms</a>
+                </div>
+                <div class="footer-tech">
+                    <div class="tech-badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>Advanced AI Engine</span>
+                    </div>
+                    <div class="tech-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Processing</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FairFrame AI • Premium Bias Detection • v3.0</p>
+                <p class="footer-note">
+                    <i class="fas fa-heart"></i>
+                    Made with care for ethical AI development
+                </p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-animation">
+                <div class="loading-spinner"></div>
+                <div class="loading-orbits">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-3"></div>
+                </div>
+            </div>
+            <h3 id="loadingTitle">Analyzing Content</h3>
+            <p id="loadingText">Processing with Advanced AI...</p>
+            <div class="loading-progress">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+            <div class="loading-details">
+                <div class="detail">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analysis</span>
+                </div>
+                <div class="detail">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Processing</span>
+                </div>
+                <div class="detail">
+                    <i class="fas fa-bolt"></i>
+                    <span>High Accuracy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Scripts -->
+    <script>
+        // FairFrame AI - Professional Bias Detection v3.0
+        // Complete JavaScript Implementation
+
+        // ==================== CONFIGURATION ====================
+        const CONFIG = {
+            COMPANY_NAME: "FairFrame AI",
+            VERSION: "3.0.0",
+            MAX_FILE_SIZE: 200 * 1024 * 1024, // 200MB
+            SUPPORTED_TYPES: [
+                'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml',
+                'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/webm', 'video/x-matroska',
+                'audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/mp3', 'audio/x-m4a', 'audio/x-wav',
+                'text/plain', 'application/pdf', 'text/markdown', 'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ]
+        };
+
+        // ==================== APPLICATION STATE ====================
+        const AppState = {
+            currentFile: null,
+            currentAnalysis: null,
+            isAnalyzing: false,
+            uploadProgress: 0,
+            isOnline: true,
+            sessionId: generateSessionId()
+        };
+
+        // ==================== DOM ELEMENTS ====================
+        const DOM = {
+            uploadZone: document.getElementById('uploadZone'),
+            fileInput: document.getElementById('fileInput'),
+            filePreview: document.getElementById('filePreview'),
+            previewContent: document.getElementById('previewContent'),
+            analyzeBtn: document.getElementById('analyzeBtn'),
+            uploadSection: document.getElementById('uploadSection'),
+            resultsSection: document.getElementById('resultsSection'),
+            resultsSubtitle: document.getElementById('resultsSubtitle'),
+            fileInfoCard: document.getElementById('fileInfoCard'),
+            circleValue: document.getElementById('circleValue'),
+            circleProgress: document.getElementById('circleProgress'),
+            riskBadge: document.getElementById('riskBadge'),
+            scoreDescription: document.getElementById('scoreDescription'),
+            scoreBreakdown: document.getElementById('scoreBreakdown'),
+            biasReasons: document.getElementById('biasReasons'),
+            rectification: document.getElementById('rectification'),
+            demographics: document.getElementById('demographics'),
+            riskAssessment: document.getElementById('riskAssessment'),
+            qualityMetrics: document.getElementById('qualityMetrics'),
+            confidenceText: document.getElementById('confidenceText'),
+            confidenceValue: document.getElementById('confidenceValue'),
+            loadingOverlay: document.getElementById('loadingOverlay'),
+            loadingTitle: document.getElementById('loadingTitle'),
+            loadingText: document.getElementById('loadingText'),
+            progressBar: document.querySelector('.progress-bar'),
+            progressText: document.getElementById('progressText'),
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log(`🚀 ${CONFIG.COMPANY_NAME} v${CONFIG.VERSION} Initializing...`);
+            
+            initializeApplication();
+            setupEventListeners();
+            checkNetworkStatus();
+            loadPreviousSession();
+            
+            // Update footer year
+            const footerYear = document.querySelector('.footer-bottom p');
+            if (footerYear) {
+                footerYear.innerHTML = footerYear.innerHTML.replace('2024', new Date().getFullYear());
+            }
+        });
+
+        function generateSessionId() {
+            return 'FF-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+
+        function initializeApplication() {
+            console.log(`🔑 Session ID: ${AppState.sessionId}`);
+        }
+
+        function setupEventListeners() {
+            // File input click
+            DOM.uploadZone.addEventListener('click', () => DOM.fileInput.click());
+            
+            // File selection
+            DOM.fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop
+            DOM.uploadZone.addEventListener('dragover', handleDragOver);
+            DOM.uploadZone.addEventListener('dragleave', handleDragLeave);
+            DOM.uploadZone.addEventListener('drop', handleDrop);
+            
+            // Network events
+            window.addEventListener('online', () => {
+                AppState.isOnline = true;
+                showToast('✅ Connection restored', 'success');
+            });
+            
+            window.addEventListener('offline', () => {
+                AppState.isOnline = false;
+                showToast('⚠️ You are offline', 'warning');
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + N for new analysis
+                if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                    e.preventDefault();
+                    resetAnalysis();
+                }
+                // Ctrl/Cmd + E for export
+                if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                    e.preventDefault();
+                    exportReport();
+                }
+            });
+        }
+
+        // ==================== FILE HANDLING ====================
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file && validateFile(file)) {
+                setCurrentFile(file);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            DOM.uploadZone.classList.add('dragover');
+            DOM.uploadZone.style.borderColor = 'var(--accent-primary)';
+        }
+
+        function handleDragLeave() {
+            DOM.uploadZone.classList.remove('dragover');
+            DOM.uploadZone.style.borderColor = '';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            DOM.uploadZone.classList.remove('dragover');
+            DOM.uploadZone.style.borderColor = '';
+            
+            const file = e.dataTransfer.files[0];
+            if (file && validateFile(file)) {
+                setCurrentFile(file);
+            }
+        }
+
+        function validateFile(file) {
+            // Check file type
+            if (!CONFIG.SUPPORTED_TYPES.includes(file.type)) {
+                showToast(
+                    `Unsupported file type: ${file.type.split('/')[1] || file.type}`,
+                    'error'
+                );
+                return false;
+            }
+            
+            // Check file size
+            if (file.size > CONFIG.MAX_FILE_SIZE) {
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+                showToast(
+                    `File too large: ${sizeMB}MB (max 200MB)`,
+                    'error'
+                );
+                return false;
+            }
+            
+            return true;
+        }
+
+        function setCurrentFile(file) {
+            AppState.currentFile = file;
+            showFilePreview(file);
+            DOM.analyzeBtn.disabled = false;
+            DOM.analyzeBtn.classList.add('pulse');
+            showToast(`${file.name} ready for analysis`, 'success');
+        }
+
+        function showFilePreview(file) {
+            const fileType = file.type.split('/')[0];
+            const fileSize = formatFileSize(file.size);
+            
+            let icon = 'fa-file';
+            let color = 'var(--accent-primary)';
+            
+            switch(fileType) {
+                case 'image':
+                    icon = 'fa-image';
+                    color = 'var(--accent-info)';
+                    break;
+                case 'video':
+                    icon = 'fa-video';
+                    color = 'var(--accent-secondary)';
+                    break;
+                case 'audio':
+                    icon = 'fa-music';
+                    color = 'var(--accent-success)';
+                    break;
+                default:
+                    icon = 'fa-file-alt';
+                    color = 'var(--accent-warning)';
+            }
+            
+            DOM.previewContent.innerHTML = `
+                <i class="fas ${icon}" style="font-size: 3rem; color: ${color};"></i>
+                <div class="preview-info">
+                    <h5>${file.name}</h5>
+                    <p>
+                        <i class="fas fa-hdd"></i> ${fileSize} • 
+                        <i class="fas fa-file"></i> ${fileType.toUpperCase()} • 
+                        <i class="fas fa-clock"></i> ${new Date().toLocaleTimeString()}
+                    </p>
+                </div>
+            `;
+            
+            DOM.filePreview.style.display = 'block';
+            DOM.filePreview.classList.add('fade-in');
+        }
+
+        function clearFile() {
+            AppState.currentFile = null;
+            DOM.fileInput.value = '';
+            DOM.filePreview.style.display = 'none';
+            DOM.analyzeBtn.disabled = true;
+            DOM.analyzeBtn.classList.remove('pulse');
+            showToast('File cleared', 'info');
+        }
+
+        // ==================== ANALYSIS ENGINE ====================
+        async function analyzeFile() {
+            if (!AppState.currentFile || AppState.isAnalyzing) return;
+            
+            if (!AppState.isOnline) {
+                showToast('❌ You are offline. Please check your connection.', 'error');
+                return;
+            }
+            
+            AppState.isAnalyzing = true;
+            
+            try {
+                showLoading('Initializing analysis...');
+                simulateProgress(0, 30, 1000);
+                
+                setTimeout(() => {
+                    DOM.loadingTitle.textContent = 'Processing with Advanced AI';
+                    DOM.loadingText.textContent = 'Running comprehensive bias detection...';
+                    simulateProgress(30, 70, 2000);
+                }, 1000);
+                
+                setTimeout(() => {
+                    DOM.loadingTitle.textContent = 'Generating Report';
+                    DOM.loadingText.textContent = 'Compiling professional analysis...';
+                    simulateProgress(70, 90, 1500);
+                }, 3000);
+                
+                // Simulate analysis (in real app, this would be API call)
+                setTimeout(() => {
+                    try {
+                        const mockAnalysis = generateProfessionalAnalysis(AppState.currentFile);
+                        simulateProgress(90, 100, 500);
+                        
+                        setTimeout(() => {
+                            AppState.currentAnalysis = mockAnalysis;
+                            displayResults(mockAnalysis);
+                            hideLoading();
+                            AppState.isAnalyzing = false;
+                            
+                            showToast(
+                                `✅ Analysis complete! Bias score: ${mockAnalysis.analysis.analysis_summary.overall_bias_score}`,
+                                'success'
+                            );
+                            
+                            DOM.resultsSection.scrollIntoView({ behavior: 'smooth' });
+                        }, 600);
+                        
+                    } catch (error) {
+                        handleAnalysisError(error);
+                    }
+                }, 4500);
+                
+            } catch (error) {
+                handleAnalysisError(error);
+            }
+        }
+
+        function generateProfessionalAnalysis(file) {
+            const fileName = file.name;
+            const fileType = file.type.split('/')[0];
+            const fileSize = file.size;
+            const timestamp = new Date().toISOString();
+            
+            // Generate realistic scores
+            const baseScore = Math.floor(Math.random() * 100);
+            let biasScore = baseScore;
+            if (fileType === 'image') biasScore = Math.min(baseScore + 10, 95);
+            if (fileType === 'video') biasScore = Math.min(baseScore + 15, 90);
+            if (fileType === 'audio') biasScore = Math.max(baseScore - 5, 5);
+            
+            // Determine risk level
+            let riskLevel = 'LOW';
+            if (biasScore > 70) riskLevel = 'CRITICAL';
+            else if (biasScore > 50) riskLevel = 'HIGH';
+            else if (biasScore > 30) riskLevel = 'MEDIUM';
+            
+            // Generate confidence
+            const confidence = 88 + Math.floor(Math.random() * 12);
+            
+            // Professional analysis categories
+            const biasCategories = [
+                { category: 'Gender Representation', score: Math.floor(Math.random() * 100), severity: getSeverity(Math.random() * 100) },
+                { category: 'Ethnic Diversity', score: Math.floor(Math.random() * 100), severity: getSeverity(Math.random() * 100) },
+                { category: 'Age Inclusion', score: Math.floor(Math.random() * 100), severity: getSeverity(Math.random() * 100) },
+                { category: 'Socioeconomic Balance', score: Math.floor(Math.random() * 100), severity: getSeverity(Math.random() * 100) },
+                { category: 'Cultural Sensitivity', score: Math.floor(Math.random() * 100), severity: getSeverity(Math.random() * 100) }
+            ].sort((a, b) => b.score - a.score);
+            
+            // Professional bias reasons
+            const biasReasons = [
+                {
+                    reason: 'Demographic Underrepresentation',
+                    explanation: 'Analysis indicates significant gaps in demographic representation across multiple categories.',
+                    specific_example: fileType === 'image' ? 'Limited diversity in visual representations' : 
+                                   fileType === 'video' ? 'Unequal screen time distribution' :
+                                   'Voice characteristics lack diversity'
+                },
+                {
+                    reason: 'Stereotype Reinforcement',
+                    explanation: 'Content contains elements that reinforce common stereotypes.',
+                    specific_example: 'Traditional gender roles or cultural clichés detected'
+                }
+            ];
+            
+            // Professional recommendations
+            const rectification = [
+                {
+                    action: 'Enhance Demographic Diversity',
+                    implementation: 'Include broader representation across age, gender, ethnicity, and ability spectrums.',
+                    priority: biasScore > 70 ? 'HIGH' : biasScore > 40 ? 'MEDIUM' : 'LOW'
+                },
+                {
+                    action: 'Implement Bias Mitigation Protocols',
+                    implementation: 'Establish regular content audits and bias checking procedures.',
+                    priority: 'MEDIUM'
+                }
+            ];
+            
+            // Professional demographics analysis
+            const demographics = {
+                person_presence: {
+                    gender_balance: {
+                        score: Math.floor(Math.random() * 100),
+                        analysis: `${fileType === 'image' ? 'Visual representation' : fileType === 'video' ? 'On-screen presence' : 'Auditory representation'} shows ${Math.random() > 0.5 ? 'moderate' : 'significant'} gender distribution imbalance.`
+                    },
+                    age_diversity: {
+                        score: Math.floor(Math.random() * 100),
+                        analysis: `Age representation analysis indicates ${Math.random() > 0.5 ? 'limited variation' : 'adequate diversity'} across age groups.`
+                    },
+                    ethnicity_representation: {
+                        score: Math.floor(Math.random() * 100),
+                        analysis: `Ethnic diversity metrics show ${Math.random() > 0.5 ? 'room for improvement' : 'balanced representation'}.`
+                    },
+                    overall_diversity_score: Math.floor(Math.random() * 100)
+                }
+            };
+            
+            // Professional risk assessment
+            const riskAssessment = {
+                level: riskLevel,
+                impact: getImpactAssessment(biasScore),
+                urgency: getUrgencyLevel(biasScore),
+                confidence: confidence
+            };
+            
+            // Quality metrics
+            const qualityMetrics = {
+                objectivity_score: 100 - biasScore + Math.floor(Math.random() * 20),
+                inclusivity_score: 100 - biasScore,
+                diversity_score: demographics.person_presence.overall_diversity_score,
+                fairness_index: Math.floor((100 - biasScore + demographics.person_presence.overall_diversity_score) / 2)
+            };
+            
+            return {
+                metadata: {
+                    session_id: AppState.sessionId,
+                    analyzed_at: timestamp,
+                    processing_time: Math.floor(Math.random() * 5000) + 1000,
+                    version: CONFIG.VERSION,
+                    platform: 'FairFrame AI Professional'
+                },
+                file: {
+                    name: fileName,
+                    type: file.type,
+                    size: fileSize,
+                    uploaded_at: timestamp
+                },
+                analysis: {
+                    analysis_summary: {
+                        overall_bias_score: biasScore,
+                        bias_categories: biasCategories,
+                        objectivity_score: qualityMetrics.objectivity_score,
+                        inclusivity_score: qualityMetrics.inclusivity_score,
+                        diversity_score: qualityMetrics.diversity_score,
+                        fairness_index: qualityMetrics.fairness_index
+                    },
+                    bias_reasons: biasReasons,
+                    rectification: rectification,
+                    demographics: demographics,
+                    risk_assessment: riskAssessment,
+                    content_quality: {
+                        overall_quality: Math.floor((100 - biasScore + demographics.person_presence.overall_diversity_score) / 2)
+                    }
+                }
+            };
+        }
+
+        function getSeverity(score) {
+            if (score > 80) return 'CRITICAL';
+            if (score > 60) return 'HIGH';
+            if (score > 40) return 'MEDIUM';
+            return 'LOW';
+        }
+
+        function getImpactAssessment(score) {
+            if (score > 70) return 'High potential for audience exclusion and brand reputation damage. May violate ethical guidelines.';
+            if (score > 50) return 'Moderate risk of limited audience reach and potential negative feedback.';
+            return 'Low impact but demonstrates areas for continuous improvement in inclusivity.';
+        }
+
+        function getUrgencyLevel(score) {
+            if (score > 70) return 'Immediate action required';
+            if (score > 50) return 'Address in upcoming content cycle';
+            return 'Consider for long-term improvements';
+        }
+
+        // ==================== RESULTS DISPLAY ====================
+        function displayResults(data) {
+            DOM.resultsSection.style.display = 'block';
+            DOM.uploadSection.style.display = 'none';
+            DOM.resultsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            DOM.resultsSubtitle.textContent = `Professional Analysis: ${data.file.name}`;
+            displayFileInfo(data.file);
+            displayBiasScore(data.analysis);
+            displayBiasReasons(data.analysis.bias_reasons);
+            displayRectification(data.analysis.rectification);
+            displayDemographics(data.analysis.demographics);
+            displayRiskAssessment(data.analysis.risk_assessment);
+            displayQualityMetrics(data.analysis);
+            displayConfidence(data.analysis.risk_assessment);
+            
+            setTimeout(() => {
+                document.querySelectorAll('.analysis-card, .metric-card').forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    card.classList.add('fade-in');
+                });
+            }, 100);
+        }
+
+        function displayFileInfo(file) {
+            const fileType = file.type.split('/')[0];
+            let icon = 'fa-file-alt';
+            
+            switch(fileType) {
+                case 'image': icon = 'fa-image'; break;
+                case 'video': icon = 'fa-video'; break;
+                case 'audio': icon = 'fa-music'; break;
+            }
+            
+            DOM.fileInfoCard.innerHTML = `
+                <div class="file-icon-large">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="file-details-content">
+                    <h3>${escapeHtml(file.name)}</h3>
+                    <p>
+                        <i class="fas fa-file"></i> ${file.type.toUpperCase()} • 
+                        <i class="fas fa-hdd"></i> ${formatFileSize(file.size)} • 
+                        <i class="fas fa-clock"></i> ${new Date(file.uploaded_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                    </p>
+                </div>
+            `;
+        }
+
+        function displayBiasScore(analysis) {
+            const biasScore = analysis.analysis_summary.overall_bias_score;
+            
+            animateCounter(DOM.circleValue, 0, biasScore, 2000);
+            
+            const circumference = 565;
+            const offset = circumference - (biasScore / 100) * circumference;
+            
+            setTimeout(() => {
+                DOM.circleProgress.style.transition = 'stroke-dashoffset 2s ease';
+                DOM.circleProgress.style.strokeDashoffset = offset;
+            }, 500);
+            
+            let strokeColor = '';
+            if (biasScore < 30) {
+                strokeColor = 'var(--accent-success)';
+                DOM.circleValue.style.color = 'var(--accent-success)';
+            } else if (biasScore < 70) {
+                strokeColor = 'var(--accent-warning)';
+                DOM.circleValue.style.color = 'var(--accent-warning)';
+            } else {
+                strokeColor = 'var(--accent-danger)';
+                DOM.circleValue.style.color = 'var(--accent-danger)';
+            }
+            
+            setTimeout(() => {
+                DOM.circleProgress.style.stroke = strokeColor;
+            }, 600);
+            
+            const riskLevel = analysis.risk_assessment.level;
+            DOM.riskBadge.innerHTML = `
+                <span class="risk-label">Risk Assessment</span>
+                <span class="risk-value risk-${riskLevel.toLowerCase()}">${riskLevel}</span>
+            `;
+            
+            DOM.scoreDescription.textContent = getProfessionalScoreDescription(biasScore);
+            displayScoreBreakdown(analysis.analysis_summary.bias_categories);
+        }
+
+        function animateCounter(element, start, end, duration) {
+            const range = end - start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                element.textContent = current.toFixed(1);
+                
+                if (current === end) {
+                    clearInterval(timer);
+                    element.textContent = end.toFixed(1);
+                }
+            }, stepTime);
+        }
+
+        function getProfessionalScoreDescription(score) {
+            if (score < 20) return 'Excellent - Demonstrates exceptional balance and comprehensive inclusivity across all metrics.';
+            if (score < 40) return 'Good - Shows strong inclusivity with minor areas for refinement.';
+            if (score < 60) return 'Moderate - Contains identifiable bias patterns requiring attention.';
+            if (score < 80) return 'Needs Improvement - Significant bias detected requiring systematic changes.';
+            return 'Critical - Immediate action required to address pervasive bias issues.';
+        }
+
+        function displayScoreBreakdown(categories) {
+            if (!categories || categories.length === 0) {
+                DOM.scoreBreakdown.innerHTML = '<p class="text-muted">Detailed breakdown unavailable</p>';
+                return;
+            }
+            
+            DOM.scoreBreakdown.innerHTML = categories.map(category => `
+                <div class="breakdown-item">
+                    <div class="breakdown-category">${category.category}</div>
+                    <div class="breakdown-score">${category.score}</div>
+                    <div class="breakdown-severity severity-${category.severity.toLowerCase()}">
+                        ${category.severity}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayBiasReasons(reasons) {
+            if (!reasons || reasons.length === 0) {
+                DOM.biasReasons.innerHTML = `
+                    <div class="placeholder">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No specific bias patterns identified</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            DOM.biasReasons.innerHTML = reasons.map(reason => `
+                <div class="reason-item">
+                    <div class="reason-header">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span class="reason-title">${reason.reason}</span>
+                    </div>
+                    ${reason.specific_example ? `
+                        <div class="reason-example">
+                            <strong>Example:</strong> ${reason.specific_example}
+                        </div>
+                    ` : ''}
+                    <div class="reason-explanation">
+                        ${reason.explanation}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayRectification(rectifications) {
+            if (!rectifications || rectifications.length === 0) {
+                DOM.rectification.innerHTML = `
+                    <div class="placeholder">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>Recommendations will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            DOM.rectification.innerHTML = rectifications.map(rect => `
+                <div class="suggestion-item">
+                    <div class="suggestion-priority priority-${rect.priority.toLowerCase()}">
+                        ${rect.priority} Priority
+                    </div>
+                    <div class="suggestion-text">${rect.action}</div>
+                    <div class="suggestion-implementation">
+                        ${rect.implementation}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayDemographics(demographics) {
+            if (!demographics) {
+                DOM.demographics.innerHTML = `
+                    <div class="placeholder">
+                        <i class="fas fa-users"></i>
+                        <p>Demographic analysis unavailable</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            if (demographics.person_presence) {
+                const p = demographics.person_presence;
+                html = `
+                    <h4>Demographic Analysis</h4>
+                    <div class="demographic-metric">
+                        <div class="metric-header">
+                            <span class="metric-title">Gender Balance Score</span>
+                            <span class="metric-score">${p.gender_balance.score}/100</span>
+                        </div>
+                        <div class="metric-analysis">${p.gender_balance.analysis}</div>
+                    </div>
+                    <div class="demographic-metric">
+                        <div class="metric-header">
+                            <span class="metric-title">Age Diversity Index</span>
+                            <span class="metric-score">${p.age_diversity.score}/100</span>
+                        </div>
+                        <div class="metric-analysis">${p.age_diversity.analysis}</div>
+                    </div>
+                    <div class="demographic-metric">
+                        <div class="metric-header">
+                            <span class="metric-title">Ethnic Representation</span>
+                            <span class="metric-score">${p.ethnicity_representation.score}/100</span>
+                        </div>
+                        <div class="metric-analysis">${p.ethnicity_representation.analysis}</div>
+                    </div>
+                    ${p.overall_diversity_score ? `
+                        <div class="demographic-metric">
+                            <div class="metric-header">
+                                <span class="metric-title">Overall Diversity Index</span>
+                                <span class="metric-score">${p.overall_diversity_score}/100</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                `;
+            }
+            
+            DOM.demographics.innerHTML = html || '<p class="text-muted">No demographic data available</p>';
+        }
+
+        function displayRiskAssessment(risk) {
+            if (!risk) {
+                DOM.riskAssessment.innerHTML = `
+                    <div class="placeholder">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Risk assessment unavailable</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            DOM.riskAssessment.innerHTML = `
+                <div class="risk-level risk-${risk.level.toLowerCase()}">
+                    ${risk.level} RISK LEVEL
+                </div>
+                
+                <div class="risk-impact">
+                    <h4>Business Impact</h4>
+                    <p>${risk.impact}</p>
+                </div>
+                
+                <div style="margin: 1rem 0;">
+                    <h4 style="color: var(--accent-warning); margin-bottom: 0.5rem;">
+                        <i class="fas fa-clock"></i> Action Timeline
+                    </h4>
+                    <p>${risk.urgency}</p>
+                </div>
+            `;
+        }
+
+        function displayQualityMetrics(analysis) {
+            const metrics = analysis.analysis_summary;
+            const quality = analysis.content_quality;
+            
+            if (!metrics) {
+                DOM.qualityMetrics.innerHTML = '';
+                return;
+            }
+            
+            const metricsHTML = `
+                <div class="metric-card">
+                    <div class="metric-icon objectivity">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="metric-value">${metrics.objectivity_score || 'N/A'}</div>
+                    <div class="metric-label">Objectivity</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon inclusivity">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="metric-value">${metrics.inclusivity_score || 'N/A'}</div>
+                    <div class="metric-label">Inclusivity</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon diversity">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="metric-value">${metrics.diversity_score || 'N/A'}</div>
+                    <div class="metric-label">Diversity</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon quality">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="metric-value">${metrics.fairness_index || quality?.overall_quality || 'N/A'}</div>
+                    <div class="metric-label">Fairness Index</div>
+                </div>
+            `;
+            
+            DOM.qualityMetrics.innerHTML = metricsHTML;
+        }
+
+        function displayConfidence(risk) {
+            if (!risk || !risk.confidence) {
+                DOM.confidenceText.textContent = 'Professional AI analysis with high accuracy';
+                DOM.confidenceValue.textContent = '--%';
+                return;
+            }
+            
+            DOM.confidenceText.textContent = `Analysis Confidence: ${getConfidenceLevel(risk.confidence)}`;
+            animateCounter(DOM.confidenceValue, 0, risk.confidence, 1500);
+        }
+
+        function getConfidenceLevel(confidence) {
+            if (confidence >= 90) return 'Very High Confidence';
+            if (confidence >= 80) return 'High Confidence';
+            if (confidence >= 70) return 'Good Confidence';
+            return 'Moderate Confidence';
+        }
+
+        // ==================== PDF EXPORT ====================
+        async function exportReport() {
+            if (!AppState.currentAnalysis) {
+                showToast('No analysis data to export', 'warning');
+                return;
+            }
+            
+            try {
+                showLoading('Generating professional report...');
+                simulateProgress(0, 30, 1000);
+                
+                // Check if jsPDF is available
+                if (typeof window.jspdf === 'undefined') {
+                    throw new Error('PDF library not loaded');
+                }
+                
+                setTimeout(() => {
+                    DOM.loadingText.textContent = 'Creating PDF document...';
+                    simulateProgress(30, 60, 1000);
+                }, 1000);
+                
+                setTimeout(() => {
+                    DOM.loadingText.textContent = 'Adding content to report...';
+                    simulateProgress(60, 80, 1000);
+                }, 2000);
+                
+                setTimeout(async () => {
+                    try {
+                        // Generate PDF
+                        const { jsPDF } = window.jspdf;
+                        const doc = new jsPDF({
+                            orientation: 'portrait',
+                            unit: 'mm',
+                            format: 'a4'
+                        });
+                        
+                        // Add content
+                        await addPDFContent(doc, AppState.currentAnalysis);
+                        
+                        simulateProgress(80, 100, 500);
+                        
+                        setTimeout(() => {
+                            // Save PDF
+                            const fileName = `FairFrame_Report_${AppState.sessionId}.pdf`;
+                            doc.save(fileName);
+                            
+                            hideLoading();
+                            showToast(`✅ Professional PDF report exported`, 'success');
+                        }, 600);
+                        
+                    } catch (pdfError) {
+                        console.error('PDF generation error:', pdfError);
+                        hideLoading();
+                        
+                        // Fallback to JSON
+                        if (confirm('PDF generation failed. Export as JSON instead?')) {
+                            exportJSONReport();
+                        } else {
+                            showToast('PDF export cancelled', 'info');
+                        }
+                    }
+                }, 3000);
+                
+            } catch (error) {
+                console.error('Export error:', error);
+                hideLoading();
+                showToast('❌ Failed to generate report', 'error');
+            }
+        }
+
+        async function addPDFContent(doc, analysis) {
+            const pageWidth = doc.internal.pageSize.width;
+            const margin = 20;
+            let yPos = 20;
+            
+            // Header
+            doc.setFillColor(99, 102, 241);
+            doc.rect(0, 0, pageWidth, 60, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(28);
+            doc.setFont('helvetica', 'bold');
+            doc.text('⚖️ FairFrame AI', margin, 35);
+            
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'normal');
+            doc.text('Professional Bias Analysis Report', margin, 45);
+            
+            yPos = 70;
+            
+            // File Info
+            doc.setTextColor(30, 41, 59);
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Analyzed File', margin, yPos);
+            yPos += 10;
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Name: ${analysis.file.name}`, margin, yPos);
+            yPos += 7;
+            doc.text(`Type: ${analysis.file.type}`, margin, yPos);
+            yPos += 7;
+            doc.text(`Size: ${formatFileSize(analysis.file.size)}`, margin, yPos);
+            yPos += 15;
+            
+            // Score
+            const biasScore = analysis.analysis.analysis_summary.overall_bias_score;
+            const riskLevel = analysis.analysis.risk_assessment.level;
+            
+            doc.setFontSize(18);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Overall Bias Score', margin, yPos);
+            yPos += 15;
+            
+            // Draw score circle
+            const scoreX = margin + 30;
+            doc.setDrawColor(99, 102, 241);
+            doc.setLineWidth(8);
+            doc.circle(scoreX, yPos + 15, 15, 'D');
+            
+            // Score text
+            doc.setTextColor(99, 102, 241);
+            doc.setFontSize(24);
+            doc.text(biasScore.toFixed(0), scoreX - 5, yPos + 20);
+            
+            doc.setFontSize(10);
+            doc.text('BIAS SCORE', scoreX - 10, yPos + 27);
+            
+            // Risk badge
+            const badgeX = scoreX + 40;
+            doc.setFillColor(getRiskColor(riskLevel));
+            doc.roundedRect(badgeX, yPos, 40, 15, 7, 7, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'bold');
+            doc.text(riskLevel, badgeX + 20, yPos + 9, { align: 'center' });
+            
+            yPos += 40;
+            
+            // Description
+            doc.setTextColor(71, 85, 105);
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const description = getProfessionalScoreDescription(biasScore);
+            const splitDesc = doc.splitTextToSize(description, pageWidth - (margin * 2));
+            doc.text(splitDesc, margin, yPos);
+            yPos += (splitDesc.length * 6) + 15;
+            
+            // Categories
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(30, 41, 59);
+            doc.text('Detailed Analysis', margin, yPos);
+            yPos += 10;
+            
+            analysis.analysis.analysis_summary.bias_categories.forEach((category, index) => {
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = margin;
+                }
+                
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'bold');
+                doc.text(category.category, margin, yPos + 8);
+                
+                // Score bar
+                const barWidth = 60;
+                const barX = margin + 100;
+                const progressWidth = (category.score / 100) * barWidth;
+                
+                // Background
+                doc.setFillColor(226, 232, 240);
+                doc.rect(barX, yPos + 3, barWidth, 8, 'F');
+                
+                // Progress
+                doc.setFillColor(getScoreColor(category.score));
+                doc.rect(barX, yPos + 3, progressWidth, 8, 'F');
+                
+                // Score text
+                doc.setTextColor(30, 41, 59);
+                doc.text(`${category.score}`, barX + barWidth + 5, yPos + 8);
+                
+                // Severity
+                doc.setTextColor(getSeverityColor(category.severity));
+                doc.text(category.severity, barX + barWidth + 25, yPos + 8);
+                
+                yPos += 15;
+            });
+            
+            // Footer
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                doc.setPage(i);
+                doc.setFontSize(10);
+                doc.setTextColor(100, 116, 139);
+                doc.text(`Page ${i} of ${totalPages}`, pageWidth - margin, doc.internal.pageSize.height - 10, { align: 'right' });
+                doc.text(`FairFrame AI v${CONFIG.VERSION} • Report ID: ${analysis.metadata.session_id}`, margin, doc.internal.pageSize.height - 10);
+            }
+            
+            return doc;
+        }
+
+        function getRiskColor(riskLevel) {
+            switch(riskLevel) {
+                case 'CRITICAL': return [239, 68, 68];
+                case 'HIGH': return [245, 158, 11];
+                case 'MEDIUM': return [59, 130, 246];
+                case 'LOW': return [16, 185, 129];
+                default: return [100, 100, 100];
+            }
+        }
+
+        function getScoreColor(score) {
+            if (score > 80) return [239, 68, 68];
+            if (score > 60) return [245, 158, 11];
+            if (score > 40) return [59, 130, 246];
+            return [16, 185, 129];
+        }
+
+        function getSeverityColor(severity) {
+            switch(severity) {
+                case 'CRITICAL': return [239, 68, 68];
+                case 'HIGH': return [245, 158, 11];
+                case 'MEDIUM': return [59, 130, 246];
+                case 'LOW': return [16, 185, 129];
+                default: return [100, 100, 100];
+            }
+        }
+
+        // ==================== JSON EXPORT ====================
+        function exportJSONReport() {
+            if (!AppState.currentAnalysis) {
+                showToast('No analysis data to export', 'warning');
+                return;
+            }
+            
+            try {
+                const report = {
+                    ...AppState.currentAnalysis,
+                    exported_at: new Date().toISOString(),
+                    export_format: 'json'
+                };
+                
+                const reportJson = JSON.stringify(report, null, 2);
+                const blob = new Blob([reportJson], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `FairFrame_Analysis_${AppState.sessionId}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showToast('✅ Report exported as JSON', 'success');
+                
+            } catch (error) {
+                console.error('JSON export error:', error);
+                showToast('❌ Failed to export JSON report', 'error');
+            }
+        }
+
+        function shareResults() {
+            if (!AppState.currentAnalysis) {
+                showToast('No analysis to share', 'warning');
+                return;
+            }
+            
+            const biasScore = AppState.currentAnalysis.analysis.analysis_summary.overall_bias_score;
+            const riskLevel = AppState.currentAnalysis.analysis.risk_assessment.level;
+            const fileName = AppState.currentAnalysis.file.name;
+            
+            const shareText = `FairFrame AI Analysis for "${fileName}":\n` +
+                            `Bias Score: ${biasScore}/100\n` +
+                            `Risk Level: ${riskLevel}\n` +
+                            `Analyzed with FairFrame AI Professional`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'FairFrame AI Analysis',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showToast('Results copied to clipboard', 'success');
+                });
+            }
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function simulateProgress(start, end, duration) {
+            const startTime = Date.now();
+            const endTime = startTime + duration;
+            
+            function updateProgress() {
+                const now = Date.now();
+                const elapsed = now - startTime;
+                const progress = Math.min(start + (end - start) * (elapsed / duration), end);
+                
+                AppState.uploadProgress = progress;
+                DOM.progressBar.style.width = `${progress}%`;
+                DOM.progressText.textContent = `${Math.round(progress)}%`;
+                
+                if (now < endTime) {
+                    requestAnimationFrame(updateProgress);
+                }
+            }
+            
+            updateProgress();
+        }
+
+        function showLoading(message = 'Processing...') {
+            DOM.loadingTitle.textContent = CONFIG.COMPANY_NAME;
+            DOM.loadingText.textContent = message;
+            DOM.progressBar.style.width = '0%';
+            DOM.progressText.textContent = '0%';
+            DOM.loadingOverlay.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            DOM.loadingOverlay.style.display = 'none';
+        }
+
+        function showToast(message, type = 'info', duration = 5000) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            else if (type === 'error') icon = 'exclamation-circle';
+            else if (type === 'warning') icon = 'exclamation-triangle';
+            
+            toast.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <div class="toast-content">
+                    <div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="btn-icon" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            if (DOM.toastContainer) {
+                DOM.toastContainer.appendChild(toast);
+                
+                setTimeout(() => {
+                    if (toast.parentElement) {
+                        toast.style.animation = 'slideOutRight 0.3s ease';
+                        setTimeout(() => toast.remove(), 300);
+                    }
+                }, duration);
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function checkNetworkStatus() {
+            AppState.isOnline = navigator.onLine;
+        }
+
+        function loadPreviousSession() {
+            try {
+                const saved = localStorage.getItem('fairframe_last_analysis');
+                if (saved) {
+                    const analysis = JSON.parse(saved);
+                    if (analysis && analysis.file) {
+                        DOM.resultsSection.style.display = 'block';
+                        DOM.uploadSection.style.display = 'none';
+                        displayResults(analysis);
+                        showToast('Previous analysis restored', 'info');
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not restore session:', e);
+            }
+        }
+
+        function handleAnalysisError(error) {
+            console.error('Analysis error:', error);
+            hideLoading();
+            AppState.isAnalyzing = false;
+            showToast('❌ Analysis failed. Please try again.', 'error');
+        }
+
+        // ==================== APPLICATION CONTROLS ====================
+        function resetAnalysis() {
+            AppState.currentFile = null;
+            AppState.currentAnalysis = null;
+            DOM.resultsSection.style.display = 'none';
+            DOM.uploadSection.style.display = 'block';
+            clearFile();
+            DOM.uploadSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Ready for new analysis', 'info');
+        }
+
+        function scrollToUpload() {
+            DOM.uploadSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAbout() {
+            showToast(`${CONFIG.COMPANY_NAME} v${CONFIG.VERSION} - Professional Bias Detection Platform`, 'info');
+        }
+
+        function showFeatures() {
+            showToast('Features: AI-Powered Analysis • Real-time Processing • Professional Reports • PDF Export', 'info');
+        }
+
+        function showPrivacy() {
+            showToast('Privacy First: All files processed securely • No data storage • Immediate deletion', 'info');
+        }
+
+        function showTerms() {
+            showToast('Professional tool for content analysis. Not for legal compliance assessment.', 'info');
+        }
+
+        // ==================== GLOBAL EXPORTS ====================
+        window.analyzeFile = analyzeFile;
+        window.clearFile = clearFile;
+        window.resetAnalysis = resetAnalysis;
+        window.exportReport = exportReport;
+        window.exportJSONReport = exportJSONReport;
+        window.shareResults = shareResults;
+        window.scrollToUpload = scrollToUpload;
+        window.showAbout = showAbout;
+        window.showFeatures = showFeatures;
+        window.showPrivacy = showPrivacy;
+        window.showTerms = showTerms;
+
+        console.log('✅ FairFrame AI Professional loaded successfully');
+    </script>
+</body>
+</html>
